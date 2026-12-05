@@ -28,7 +28,7 @@ struct PodDiagnosticsView: View  {
     var title: String
 
     var diagnosticCommands: DiagnosticCommands
-    var podOk: Bool
+    var hasPairedNonFaultedPod: Bool
     var noPod: Bool
 
     @Environment(\.colorScheme) private var colorScheme
@@ -57,7 +57,7 @@ struct PodDiagnosticsView: View  {
                         color: Color("LoopGreen")
                     )
                 }
-                .disabled(!podOk)
+                .disabled(!hasPairedNonFaultedPod)
 
                 NavigationLink(destination: ReadPodInfoView(
                     title: LocalizedString("Read Pulse Log", comment: "Text for read pulse log title"),
