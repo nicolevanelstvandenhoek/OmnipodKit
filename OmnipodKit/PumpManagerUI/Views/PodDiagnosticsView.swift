@@ -114,7 +114,7 @@ struct PodDiagnosticsView: View  {
                         FrameworkLocalText("Read Triggered Alerts", comment: "Text for read triggered alerts navigation link")
                             .foregroundColor(Color.primary),
                         systemImage: "exclamationmark.triangle",
-                        color: .red
+                        color: Color("LoopRed")
                     )
                 }
                 .disabled(noPod)
