@@ -89,7 +89,7 @@ struct BeepPreferenceSelectionView: View {
                 .disabled(saving || !valueChanged)
             }
             .padding(self.horizontalSizeClass == .regular ? .bottom : [])
-            .background(Color(UIColor.secondarySystemGroupedBackground).shadow(radius: 5))
+            .elaraBottomBarBackground()
 
         }
         .insetGroupedListStyle()

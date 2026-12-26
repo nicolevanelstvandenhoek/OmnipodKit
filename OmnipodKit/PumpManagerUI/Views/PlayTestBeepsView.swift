@@ -51,7 +51,7 @@ struct PlayTestBeepsView: View {
                 .disabled(executing)
             }
             .padding(self.horizontalSizeClass == .regular ? .bottom : [])
-            .background(Color(UIColor.secondarySystemGroupedBackground).shadow(radius: 5))
+            .elaraBottomBarBackground()
         }
         .insetGroupedListStyle()
         .navigationTitle(title)

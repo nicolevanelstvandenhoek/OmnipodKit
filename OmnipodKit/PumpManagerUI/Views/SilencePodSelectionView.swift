@@ -125,7 +125,7 @@ struct SilencePodSelectionView: View {
                 .disabled(saving || !valueChanged)
             }
             .padding(self.horizontalSizeClass == .regular ? .bottom : [])
-            .background(Color(UIColor.secondarySystemGroupedBackground).shadow(radius: 5))
+            .elaraBottomBarBackground()
         }
         .onChange(of: preference) { _, _ in
             /// Clear endTimeValue on any change of preference for hopefully a more consistent UX experience

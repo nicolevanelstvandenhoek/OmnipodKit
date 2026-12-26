@@ -85,7 +85,7 @@ struct PodKeepAliveView: View {
                 .disabled(!valueChanged)
             }
             .padding(self.horizontalSizeClass == .regular ? .bottom : [])
-            .background(Color(UIColor.secondarySystemGroupedBackground).shadow(radius: 5))
+            .elaraBottomBarBackground()
 
         }
         .insetGroupedListStyle()
