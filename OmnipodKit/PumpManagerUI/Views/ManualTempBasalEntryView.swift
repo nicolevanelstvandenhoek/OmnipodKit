@@ -47,31 +47,16 @@ struct ManualTempBasalEntryView: View {
         return quantityFormatter
     }()
 
-    private var rateUnitsLabel: some View {
-        Text(QuantityFormatter(for: .internationalUnitsPerHour).localizedUnitStringWithPlurality())
-            .foregroundColor(Color(.secondaryLabel))
-    }
-
-    private static let durationFormatter: QuantityFormatter = {
-        let quantityFormatter = QuantityFormatter(for: .hour)
-        quantityFormatter.numberFormatter.minimumFractionDigits = 1
-        quantityFormatter.numberFormatter.maximumFractionDigits = 1
-        quantityFormatter.unitStyle = .long
-        return quantityFormatter
-    }()
-
-    private var durationUnitsLabel: some View {
-        Text(QuantityFormatter(for: .hour).localizedUnitStringWithPlurality())
-            .foregroundColor(Color(.secondaryLabel))
-    }
-
     func formatRate(_ rate: Double) -> String {
         return ManualTempBasalEntryView.rateFormatter.string(from: LoopQuantity(unit: .internationalUnitsPerHour, doubleValue: rate)) ?? ""
     }
 
     func formatDuration(_ duration: TimeInterval) -> String {
         // Own unit word: the shared formatter capitalizes it in some languages ("0,5 Uur")
-        let number = ManualTempBasalEntryView.durationFormatter.numberFormatter.string(from: NSNumber(value: duration.hours)) ?? ""
+        let numberFormatter = NumberFormatter()
+        numberFormatter.numberStyle = .decimal
+        numberFormatter.maximumFractionDigits = 1
+        let number = numberFormatter.string(from: NSNumber(value: duration.hours)) ?? ""
         let unit = duration.hours == 1
             ? LocalizedString("hour", comment: "Unit for singular hour in pod life remaining")
             : LocalizedString("hours", comment: "Unit for plural hours in pod life remaining")
@@ -110,25 +95,20 @@ struct ManualTempBasalEntryView: View {
                         }
                         .listRowBackground(OmniElara.isActive ? OmniElara.cardFill(colorScheme) : nil)
                         HStack {
-                            Picker(selection: $rateEntered) {
-                                ForEach(allowedRates, id: \.self) { value in
-                                    Text(formatRate(value))
-                                }
-                            } label: {
-                                EmptyView()
-                            }
-                            .pickerStyle(.wheel)
+                        QuantityPicker(
+                            value: $rateEntered.withUnit(.internationalUnitsPerHour),
+                            unit: .internationalUnitsPerHour,
+                            selectableValues: allowedRates,
+                            formatter: Self.rateFormatter.numberFormatter,
+                            accessibilityLabel: LocalizedString("Rate", comment: "Label text for basal rate summary")
+                        )
 
-                            Picker(selection: $durationEntered) {
-                                ForEach(Pod.supportedTempBasalDurations, id: \.self) { value in
-                                    Text(formatDuration(value))
+                        DurationWheelPicker(
+                            duration: $durationEntered,
+                            selectableDurations: Pod.supportedTempBasalDurations
+                        )
                                 }
-                            } label: {
-                                EmptyView()
-                            }
-                            .pickerStyle(.wheel)
-                        }
-                        .frame(maxHeight: 162.0)
+                    .frame(height: 216)
                         .alert(isPresented: $showingMissingConfigAlert, content: { missingConfigAlert })
                         .listRowBackground(OmniElara.isActive ? OmniElara.cardFill(colorScheme) : nil)
                         Section {

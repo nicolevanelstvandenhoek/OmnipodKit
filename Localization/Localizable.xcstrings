@@ -30775,6 +30775,17 @@
         }
       }
     },
+    "Invalid address %1$@, expected %2$@" : {
+      "comment" : "Error message for when unexpected address is received (1: received address) (2: expected address)",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ongeldig adres %1$@, verwacht %2$@"
+          }
+        }
+      }
+    },
     "Invalid address 0x%x. Expected 0x%x" : {
       "comment" : "Error message for when unexpected address is received (1: received address) (2: expected address)",
       "extractionState" : "manual",
@@ -53954,6 +53965,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "泵时间"
+          }
+        }
+      }
+    },
+    "RF Firmware Version" : {
+      "comment" : "description label for rf firmware version pod details row",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RF-firmwareversie"
           }
         }
       }
