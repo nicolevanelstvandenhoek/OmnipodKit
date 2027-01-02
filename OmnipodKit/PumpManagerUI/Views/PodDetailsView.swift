@@ -295,7 +295,11 @@ struct PodDetailsView: View {
                     }
                     Section(header: Text(LocalizedString("Firmware", comment: "Pod details section: firmware versions"))) {
                         elaraRow("gearshape.fill", .gray, LocalizedString("Firmware Version", comment: "description label for firmware version pod details row"), podDetails.firmwareVersion)
-                        elaraRow("dot.radiowaves.left.and.right", .blue, LocalizedString("BLE Firmware Version", comment: "description label for ble firmware version pod details row"), podDetails.bleFirmwareVersion)
+                        if podDetails.podType.isEros {
+                            elaraRow("dot.radiowaves.left.and.right", .blue, LocalizedString("RF Firmware Version", comment: "description label for rf firmware version pod details row"), podDetails.iFirmwareVersion)
+                        } else {
+                            elaraRow("dot.radiowaves.left.and.right", .blue, LocalizedString("BLE Firmware Version", comment: "description label for ble firmware version pod details row"), podDetails.iFirmwareVersion)
+                        }
                     }
                     faultSection
                 }
