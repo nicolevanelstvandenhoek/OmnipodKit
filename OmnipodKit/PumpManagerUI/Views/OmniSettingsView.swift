@@ -276,13 +276,13 @@ struct OmniSettingsView: View  {
     /// "1 day 5 h" style time left, from the same parts as the classic view.
     private var elaraRemainingText: String? {
         var parts: [String] = []
-        if let days = daysRemaining {
+        if let days = viewModel.lifeState.daysRemaining {
             parts.append("\(days) " + (days == 1 ? LocalizedString("day", comment: "Unit for singular day in pod life remaining") : LocalizedString("days", comment: "Unit for plural days in pod life remaining")))
         }
-        if let hours = hoursRemaining {
+        if let hours = viewModel.lifeState.hoursRemaining {
             parts.append("\(hours) " + LocalizedString("h", comment: "Short unit for hours in pod life remaining"))
         }
-        if let minutes = minutesRemaining {
+        if let minutes = viewModel.lifeState.minutesRemaining {
             parts.append("\(minutes) " + LocalizedString("min", comment: "Short unit for minutes in pod life remaining"))
         }
         return parts.isEmpty ? nil : parts.joined(separator: " ")
